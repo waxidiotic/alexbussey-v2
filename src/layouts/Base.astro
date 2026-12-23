@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** "article" for posts, "website" otherwise. */
+	type?: 'website' | 'article';
+}
+
+const { title, description = site.description, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.short}` : `${site.short} · ${site.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="alternate" type="application/rss+xml" title={`${site.short} — Writing`} href="/rss.xml" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta property="og:site_name" content={site.short} />
+		<meta property="og:type" content={type} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta name="generator" content={Astro.generator} />
+		<!-- Apply the saved theme before first paint so dark mode never flashes light. -->
+		<script is:inline>
+			try {
+				var p = localStorage.getItem('theme') || 'system',
+					d = document.documentElement;
+				d.style.colorScheme = p === 'system' ? 'light dark' : p;
+				d.style.background = 'light-dark(oklch(0.968 0.007 155),oklch(0.21 0.03 166))';
+			} catch (e) {}
+		</script>
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to content</a>
+		<Header />
+		<slot />
+		<Footer />
+	</body>
+</html>

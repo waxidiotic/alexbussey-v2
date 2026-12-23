@@ -1,0 +1,31 @@
+---
+interface Item {
+	href: string;
+	label: string;
+}
+interface Props {
+	prev?: Item;
+	next?: Item;
+	label: string;
+}
+const { prev, next, label } = Astro.props;
+---
+
+{
+	(prev || next) && (
+		<nav class="study-nav" aria-label={label}>
+			{prev && (
+				<a href={prev.href}>
+					<small>← Previous</small>
+					<b>{prev.label}</b>
+				</a>
+			)}
+			{next && (
+				<a class="next" href={next.href}>
+					<small>Next →</small>
+					<b>{next.label}</b>
+				</a>
+			)}
+		</nav>
+	)
+}

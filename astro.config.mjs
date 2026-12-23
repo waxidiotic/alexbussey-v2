@@ -1,5 +1,18 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
+import { unified } from '@astrojs/markdown-remark';
+import rehypeCaseStudySections from './src/plugins/rehype-case-study-sections.mjs';
 
 // https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+	site: 'https://alexbussey.com',
+	integrations: [mdx(), sitemap()],
+	markdown: {
+		// unified (remark/rehype) rather than Astro 7's default Sätteri, so the plugin ecosystem is available.
+		// Smartypants (curly quotes, en/em dashes, ellipses) and GFM stay on by default.
+		processor: unified({ rehypePlugins: [rehypeCaseStudySections] }),
+		shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
+	},
+});

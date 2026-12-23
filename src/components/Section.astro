@@ -1,0 +1,19 @@
+---
+interface Props {
+	id?: string;
+	/** Numbered label, e.g. "01". Omit on unnumbered sections. */
+	num?: string;
+	title: string;
+	class?: string;
+}
+const { id, num, title, class: className } = Astro.props;
+const labelId = id ? `${id}-label` : undefined;
+---
+
+<section class:list={['sec', className]} id={id} aria-labelledby={labelId}>
+	<div class="sec-label">
+		<h2 id={labelId}>{num && <b>{num}</b>}{title}</h2>
+		<slot name="desc" />
+	</div>
+	<slot />
+</section>

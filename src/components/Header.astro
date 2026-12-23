@@ -1,0 +1,58 @@
+---
+import { site } from '../lib/site';
+---
+
+<header class="wrap head">
+	<a class="mark" href="/">{site.short}</a>
+	<nav aria-label="Primary">
+		<a href="/#writing">Writing</a>
+		<a href="/#projects">Projects</a>
+		<a href="/#work">Work</a>
+		<a href="/#contact">Contact</a>
+	</nav>
+	<div class="theme" role="group" aria-label="Color theme">
+		<button type="button" data-theme="system" aria-pressed="true" aria-label="System theme" title="System">
+			<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="8.5" rx="1.75"></rect><path d="M5.5 14h5M8 11.25V14"></path></svg>
+		</button>
+		<button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light">
+			<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.75"></circle><path d="M8 1.5v1.25M8 13.25v1.25M1.5 8h1.25M13.25 8h1.25M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"></path></svg>
+		</button>
+		<button type="button" data-theme="dark" aria-pressed="false" aria-label="Dark theme" title="Dark">
+			<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.25 9.6A5.5 5.5 0 0 1 6.4 2.75a5.5 5.5 0 1 0 6.85 6.85Z"></path></svg>
+		</button>
+	</div>
+</header>
+
+<script>
+	const KEY = 'theme';
+	const html = document.documentElement;
+	const buttons = document.querySelectorAll<HTMLButtonElement>('.theme [data-theme]');
+	const BG = 'light-dark(oklch(0.968 0.007 155),oklch(0.21 0.03 166))';
+
+	const read = () => {
+		try {
+			return localStorage.getItem(KEY) || 'system';
+		} catch {
+			return 'system';
+		}
+	};
+	const apply = (pref: string) => {
+		html.style.colorScheme = pref === 'system' ? 'light dark' : pref;
+		html.style.background = BG;
+		buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === pref)));
+	};
+
+	buttons.forEach((b) =>
+		b.addEventListener('click', () => {
+			const pref = b.dataset.theme!;
+			try {
+				localStorage.setItem(KEY, pref);
+			} catch {}
+			// Suppress per-component transitions for two frames so the swap is one clean change.
+			document.body.classList.add('notrans');
+			apply(pref);
+			requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('notrans')));
+		}),
+	);
+	apply(read());
+</script>

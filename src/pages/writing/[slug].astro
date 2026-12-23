@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import StudyNav from '../../components/StudyNav.astro';
+import { formatDate, getPosts } from '../../lib/site';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	// Newest first, so the "next" post in the list is the older one.
+	return posts.map((post, i) => ({
+		params: { slug: post.id },
+		props: { post, newer: posts[i - 1], older: posts[i + 1] },
+	}));
+}
+
+const { post, newer, older } = Astro.props;
+const { title, summary, date, readTime } = post.data;
+const { Content } = await render(post);
+---
+
+<Base title={title} description={summary} type="article">
+	<main id="main" class="wrap">
+		<article aria-labelledby="post-title">
+			<header class="study-top">
+				<a class="back ul" href="/#writing">← All writing</a>
+				<p class="eyebrow rise" style="--i:0">
+					<time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time> · {readTime}
+				</p>
+				<h1 id="post-title" class="rise" style="--i:1">{title}</h1>
+				<p class="lede rise" style="--i:2">{summary}</p>
+			</header>
+			<div class="prose post-body">
+				<Content />
+			</div>
+		</article>
+		<StudyNav
+			label="More writing"
+			prev={older && { href: `/writing/${older.id}/`, label: older.data.title }}
+			next={newer && { href: `/writing/${newer.id}/`, label: newer.data.title }}
+		/>
+	</main>
+</Base>

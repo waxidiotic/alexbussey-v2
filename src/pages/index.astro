@@ -1,11 +1,159 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { site, formatDate, getPosts, getProjects, getJobs } from '../lib/site';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const posts = await getPosts();
+const projects = await getProjects();
+const jobs = await Promise.all(
+	(await getJobs()).map(async (job) => ({ job, Content: (await render(job)).Content })),
+);
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<Base>
+	<main id="main" class="wrap">
+		<section class="hero" aria-labelledby="hero-title">
+			<p class="eyebrow rise" style="--i:0">{site.role} · {site.location}</p>
+			<h1 id="hero-title" class="rise" style="--i:1">
+				I build software for the web, <span class="draw"
+					><em>front to back</em><svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"
+						><path d="M2 8 C 40 2, 80 12, 120 6 S 180 4, 198 7"></path></svg
+					></span
+				>.
+			</h1>
+			<p class="lede rise" style="--i:2">{site.lede}</p>
+			<div class="actions rise" style="--i:3">
+				<a class="btn" href={`mailto:${site.email}`}>Say hello</a>
+				<a class="ul" href={site.resume}>Read the résumé (PDF)</a>
+			</div>
+			<p class="status rise" style="--i:4"><i aria-hidden="true"></i>{site.status}</p>
+		</section>
+
+		<Section id="writing" num="01" title="Writing">
+			<p slot="desc">
+				{posts.length ? 'Newest first. Notes on the web, tooling and the craft of shipping.' : 'Nothing published yet.'}
+			</p>
+			{
+				posts.length ? (
+					<ul class="sec-body posts">
+						{posts.map((post) => (
+							<li>
+								<h3>
+									<a href={`/writing/${post.id}/`}>{post.data.title}</a>
+								</h3>
+								<time datetime={post.data.date.toISOString().slice(0, 10)}>
+									{formatDate(post.data.date)} · {post.data.readTime}
+								</time>
+								<p>{post.data.summary}</p>
+							</li>
+						))}
+					</ul>
+				) : (
+					<div class="sec-body empty">
+						<h3>Nothing here yet.</h3>
+						<svg class="sprout" viewBox="0 0 40 52" aria-hidden="true">
+							<path d="M20 47V34M9 34h22L20 19ZM12.5 24h15L20 10Z" />
+						</svg>
+						<p>
+							I haven’t published anything so far. The first posts are in progress, and this is where they’ll land, newest first.
+						</p>
+						<p class="topics">
+							<span class="lab">On the list</span>
+							{site.topics.join(' · ')}
+						</p>
+						<p class="acts">
+							<a class="ul" href={`mailto:${site.email}`}>Tell me what you’d like to read</a>
+							<a class="ul" href={site.github} rel="noopener">Follow along on GitHub</a>
+						</p>
+					</div>
+				)
+			}
+		</Section>
+
+		<Section id="projects" num="02" title="Projects">
+			<p slot="desc">
+				Smaller things I build on the side. <a class="ul" href={site.github} rel="noopener">More on GitHub</a>.
+			</p>
+			<ul class="sec-body projects">
+				{
+					projects.map(({ id, data: p }) => (
+						<li>
+							<h3>
+								<a href={`/projects/${id}/`}>{p.name}</a>
+							</h3>
+							<span class="tag">{p.tag}</span>
+							<p>{p.description}</p>
+							<p class="plinks">
+								<a href={`/projects/${id}/`} aria-label={`How ${p.name} is built`}>
+									How it’s built →
+								</a>
+								<a href={p.repo} rel="noopener" aria-label={`${p.name} repository on GitHub`}>
+									Repo ↗
+								</a>
+								{p.live && (
+									<a href={p.live} rel="noopener" aria-label={`${p.name} live site`}>
+										Live ↗
+									</a>
+								)}
+							</p>
+						</li>
+					))
+				}
+			</ul>
+		</Section>
+
+		<Section id="work" num="03" title="Work">
+			<p slot="desc">
+				Four companies since 2015. <a class="ul" href={site.resume}>Full résumé</a>.
+			</p>
+			<div class="sec-body">
+				{
+					jobs.map(({ job, Content }) => (
+						<article class="job">
+							<h3>{job.data.company}</h3>
+							<p class="job-meta">
+								<span>{job.data.role}</span>
+								<span class="yrs">{job.data.years}</span>
+								<span>{job.data.location}</span>
+							</p>
+							<p class="job-note">{job.data.note}</p>
+							<Content />
+						</article>
+					))
+				}
+			</div>
+		</Section>
+
+		<Section class="toolbox" num="04" title="Toolbox" id="toolbox">
+			<p slot="desc">What I reach for, and where I studied.</p>
+			<div class="sec-body">
+				<dl>
+					{
+						site.toolbox.map(([group, items]) => (
+							<>
+								<dt>{group}</dt>
+								<dd>{items.join(' · ')}</dd>
+							</>
+						))
+					}
+					<dt>Education</dt>
+					<dd>
+						{site.education.map((line, i) => <>{i > 0 && <br />}{line}</>)}
+					</dd>
+				</dl>
+			</div>
+		</Section>
+
+		<section class="contact" id="contact" aria-labelledby="contact-title">
+			<h2 class="eyebrow" id="contact-title">Contact</h2>
+			<p style="margin-top:16px">Open to remote roles. Email is the fastest way to reach me.</p>
+			<a class="mail ul" href={`mailto:${site.email}`}>{site.email}</a>
+			<div class="elsewhere">
+				<a class="ul" href={site.github} rel="noopener">GitHub</a>
+				<a class="ul" href={site.linkedin} rel="noopener">LinkedIn</a>
+				<a class="ul" href={site.resume}>Résumé</a>
+			</div>
+		</section>
+	</main>
+</Base>
