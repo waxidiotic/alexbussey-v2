@@ -22,12 +22,18 @@ const { Content } = await render(post);
 	<main id="main" class="wrap">
 		<article aria-labelledby="post-title">
 			<header class="study-top">
-				<a class="back ul" href="/#writing">← All writing</a>
-				<p class="eyebrow rise" style="--i:0">
+				<a class="back ul" href="/#writing">
+					← All writing
+				</a>
+				<p class="eyebrow rise" style="--i: 0">
 					<time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time> · {readTime}
 				</p>
-				<h1 id="post-title" class="rise" style="--i:1">{title}</h1>
-				<p class="lede rise" style="--i:2">{summary}</p>
+				<h1 id="post-title" class="rise" style="--i: 1">
+					{title}
+				</h1>
+				<p class="lede rise" style="--i: 2">
+					{summary}
+				</p>
 			</header>
 			<div class="prose post-body">
 				<Content />

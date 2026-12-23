@@ -12,7 +12,10 @@ const labelId = id ? `${id}-label` : undefined;
 
 <section class:list={['sec', className]} id={id} aria-labelledby={labelId}>
 	<div class="sec-label">
-		<h2 id={labelId}>{num && <b>{num}</b>}{title}</h2>
+		<h2 id={labelId}>
+			{num && <b>{num}</b>}
+			{title}
+		</h2>
 		<slot name="desc" />
 	</div>
 	<slot />

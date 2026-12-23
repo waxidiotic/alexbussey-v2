@@ -20,26 +20,49 @@ const { Content } = await render(project);
 <Base title={`${name} — case study`} description={description}>
 	<main id="main" class="wrap">
 		<article class="study-top" aria-labelledby="study-title">
-			<a class="back ul" href="/#projects">← All projects</a>
-			<p class="eyebrow rise" style="--i:0">Case study{draft && ' · Draft write-up'}</p>
-			<h1 id="study-title" class="rise" style="--i:1">{name}</h1>
-			<p class="lede rise" style="--i:2">{description}</p>
-			<p class="study-links rise" style="--i:3">
-				{
-					live ? (
-						<>
-							<a class="btn" href={live} rel="noopener">Visit the live site ↗</a>
-							<a class="ul" href={repo} rel="noopener">View the repo ↗</a>
-						</>
-					) : (
-						<a class="btn" href={repo} rel="noopener">View the repo ↗</a>
-					)
-				}
+			<a class="back ul" href="/#projects">
+				← All projects
+			</a>
+			<p class="eyebrow rise" style="--i: 0">
+				Case study{draft && ' · Draft write-up'}
 			</p>
-			<dl class="facts rise" style="--i:4">
-				<div><dt>Status</dt><dd>{live ? 'Live' : 'Repo only, no live site'}</dd></div>
-				{stack.length > 0 && <div><dt>Built with</dt><dd>{stack.join(' · ')}</dd></div>}
-				<div><dt>Source</dt><dd>{repo.replace('https://', '')}</dd></div>
+			<h1 id="study-title" class="rise" style="--i: 1">
+				{name}
+			</h1>
+			<p class="lede rise" style="--i: 2">
+				{description}
+			</p>
+			<p class="study-links rise" style="--i: 3">
+				{live ? (
+					<>
+						<a class="btn" href={live} rel="noopener">
+							Visit the live site ↗
+						</a>
+						<a class="ul" href={repo} rel="noopener">
+							View the repo ↗
+						</a>
+					</>
+				) : (
+					<a class="btn" href={repo} rel="noopener">
+						View the repo ↗
+					</a>
+				)}
+			</p>
+			<dl class="facts rise" style="--i: 4">
+				<div>
+					<dt>Status</dt>
+					<dd>{live ? 'Live' : 'Repo only, no live site'}</dd>
+				</div>
+				{stack.length > 0 && (
+					<div>
+						<dt>Built with</dt>
+						<dd>{stack.join(' · ')}</dd>
+					</div>
+				)}
+				<div>
+					<dt>Source</dt>
+					<dd>{repo.replace('https://', '')}</dd>
+				</div>
 			</dl>
 		</article>
 		<Content />

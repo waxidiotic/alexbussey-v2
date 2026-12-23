@@ -12,16 +12,18 @@ const h = (tagName, className, children, extra = {}) => ({
 
 export default function rehypeCaseStudySections() {
 	return (tree, file) => {
-		if (!String(file.path ?? '').replace(/\\/g, '/').includes('/content/projects/')) return;
+		if (
+			!String(file.path ?? '')
+				.replace(/\\/g, '/')
+				.includes('/content/projects/')
+		)
+			return;
 
 		const out = [];
 		let body = null;
 		for (const node of tree.children) {
 			if (node.type === 'element' && node.tagName === 'h2') {
-				const section = h('section', 'sec', [
-					h('div', 'sec-label', [node]),
-					(body = h('div', 'sec-body prose', [])),
-				]);
+				const section = h('section', 'sec', [h('div', 'sec-label', [node]), (body = h('div', 'sec-body prose', []))]);
 				out.push(section);
 			} else if (body) {
 				body.children.push(node);
