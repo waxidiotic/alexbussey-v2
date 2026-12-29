@@ -3,7 +3,16 @@
   "useTabs": true,
   "singleQuote": true,
   "printWidth": 120,
-  "ignorePatterns": ["dist", ".astro", "pnpm-lock.yaml", "public", "*.mdx", "*.md", "src/content"],
+  "ignorePatterns": [
+    "dist",
+    ".astro",
+    "pnpm-lock.yaml",
+    "public",
+    "*.mdx",
+    "*.md",
+    "src/content",
+    "wrangler.jsonc"
+  ],
   "overrides": [
     {
       "files": ["*.json", "*.jsonc"],
