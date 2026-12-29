@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - '@astrojs/cloudflare@15.0.1'
+  - '@astrojs/underscore-redirects@1.0.6'
