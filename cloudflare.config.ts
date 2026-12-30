@@ -3,8 +3,8 @@ import * as entrypoint from '@astrojs/cloudflare/entrypoints/server' with { type
 
 export default defineConfig({
 	worker: {
-		name: "alexbussey.com-v2",
-		compatibilityDate: "2026-12-17",
+		name: 'alexbussey-v2',
+		compatibilityDate: '2026-12-17',
 		compatibilityFlags: ['global_fetch_strictly_public'],
 		entrypoint,
 		env: {
