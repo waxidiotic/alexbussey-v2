@@ -18,7 +18,7 @@ const { title, summary, date, readTime } = post.data;
 const { Content } = await render(post);
 ---
 
-<Base title={title} description={summary} type="article">
+<Base title={title} description={summary} type="article" ogImage={post.id}>
 	<main id="main" class="wrap">
 		<article aria-labelledby="post-title">
 			<header class="study-top">

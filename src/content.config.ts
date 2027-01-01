@@ -13,6 +13,8 @@ const posts = defineCollection({
 		date: z.coerce.date(),
 		/** e.g. "9 min" */
 		readTime: z.string(),
+		/** Phrase from the title to set in italic accent with a hand-drawn underline on the social card. Defaults to the last word. */
+		highlight: z.string().optional(),
 		draft: z.boolean().default(false),
 	}),
 });

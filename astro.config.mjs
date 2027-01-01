@@ -19,5 +19,6 @@ export default defineConfig({
       shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
 	},
 
-  adapter: cloudflare(),
+  // Prerender in Node (not workerd) so astro-og-canvas can read font files from node_modules.
+  adapter: cloudflare({ prerenderEnvironment: 'node' }),
 });
